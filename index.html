@@ -49,10 +49,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,17,40,.94);border-bot
 .nav nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600;color:var(--muted)}
 .nav nav a:hover{color:var(--ink)}
 .nav .cta{color:#231a05;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:9px 18px;border-radius:999px;font-weight:800}
-.langs{display:flex;gap:4px;border:1px solid var(--line2);border-radius:999px;padding:3px;background:rgba(17,29,66,.55)}
-.langs button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.langs button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05}
-.langs button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.lang-dd{position:relative;margin-inline-start:auto;flex:none}
+.lang-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;background:rgba(17,29,66,.55);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{border-color:var(--gold)}
+.lang-btn svg{width:17px;height:17px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lang-btn .chev{width:13px;height:13px;stroke:var(--muted);transition:transform .18s ease}
+.lang-dd.open .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;width:178px;background:#101c40;border:1px solid var(--line2);border-radius:16px;padding:6px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:start;white-space:nowrap}
+.lang-menu button:hover{background:rgba(217,180,91,.12)}
+.lang-menu button .check{color:var(--gold2);font-weight:800;opacity:0}
+.lang-menu button[aria-checked="true"]{color:var(--gold2)}
+.lang-menu button[aria-checked="true"] .check{opacity:1}
+.lang-btn:focus-visible,.lang-menu button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .hero{padding:96px 0 72px;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;background:rgba(17,29,66,.55)}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
@@ -113,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 @media(max-width:720px){
   .brand{font-size:20px;gap:6px}.brand .studio{font-size:16px}
   .nav .cta{display:none}
-  .langs button{padding:5px 9px;font-size:12.5px}
+  .lang-btn{padding:7px 12px;font-size:13.5px}
   .wrap{padding:0 18px}.hero{padding:60px 0 52px}section{padding:60px 0}
   .project{padding:30px 24px}.stats{grid-template-columns:1fr;max-width:420px}.stat{padding:18px 14px}
   .foot{justify-content:center;text-align:center}
@@ -134,10 +144,17 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
       <a href="#process" data-i18n="navProcess">طريقة العمل</a>
       <a class="cta" href="#contact" data-i18n="navContact">تواصل معي</a>
     </nav>
-    <div class="langs" role="group" aria-label="Language / اللغة">
-      <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
-      <button type="button" data-lang="en" aria-pressed="false">English</button>
-      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+    <div class="lang-dd">
+      <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / اللغة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="lang-current">العربية</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="lang-menu langs" id="lang-menu" role="menu" aria-label="Language / اللغة" hidden>
+        <button type="button" role="menuitemradio" data-lang="ar" aria-checked="true"><span>العربية</span><span class="check" aria-hidden="true">✓</span></button>
+        <button type="button" role="menuitemradio" data-lang="en" aria-checked="false"><span>English</span><span class="check" aria-hidden="true">✓</span></button>
+        <button type="button" role="menuitemradio" data-lang="fr" aria-checked="false"><span>Français</span><span class="check" aria-hidden="true">✓</span></button>
+      </div>
     </div>
   </div>
 </header>
@@ -340,12 +357,39 @@ emailMe:"M'écrire",footer:"© 2026 Ahmed. Conçu en Tunisie.",fbMiqatna:"Miqatn
       var v=T[l][el.getAttribute('data-i18n')];if(v!=null)el.textContent=v;
     });
     document.querySelectorAll('.langs button').forEach(function(b){
-      b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false');
+      b.setAttribute('aria-checked',b.getAttribute('data-lang')===l?'true':'false');
     });
+    var names={ar:'العربية',en:'English',fr:'Français'};
+    var cur=document.querySelector('.lang-current');if(cur)cur.textContent=names[l];
     try{localStorage.setItem('mata-lang',l)}catch(e){}
   }
+  var dd=document.querySelector('.lang-dd');
+  var ddBtn=document.querySelector('.lang-btn');
+  var ddMenu=document.getElementById('lang-menu');
+  function closeMenu(){
+    if(ddMenu)ddMenu.hidden=true;
+    if(dd)dd.classList.remove('open');
+    if(ddBtn)ddBtn.setAttribute('aria-expanded','false');
+  }
+  function openMenu(){
+    if(ddMenu)ddMenu.hidden=false;
+    if(dd)dd.classList.add('open');
+    if(ddBtn)ddBtn.setAttribute('aria-expanded','true');
+  }
+  if(ddBtn&&ddMenu){
+    ddBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(ddMenu.hidden)openMenu();else closeMenu();
+    });
+    document.addEventListener('click',function(e){
+      if(dd&&!dd.contains(e.target))closeMenu();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!ddMenu.hidden){closeMenu();ddBtn.focus()}
+    });
+  }
   document.querySelectorAll('.langs button').forEach(function(b){
-    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))});
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));closeMenu()});
   });
   var saved=null;try{saved=localStorage.getItem('mata-lang')}catch(e){}
   var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
